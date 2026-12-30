@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* Token warna — sumber: color_pallete.md (satu rona periwinkle + netral kebiruan + 4 status) */
+:root {
+  --pw-50: #F7F8FF;
+  --pw-100: #EEF0FF;
+  --pw-200: #E4E6FF;
+  --pw-300: #CBCEFF;
+  --pw-400: #A9AEF5;
+  --pw-500: #8A90E8;
+  --pw-600: #6B72D1;
+  --pw-700: #5A61C4;
+  --pw-800: #4B52B0;
+  --pw-900: #2E3380;
+  --pw-950: #171A3A;
+  --ink: #171A3A;
+  --slate: #5B6082;
+  --mist: #ECEDF6;
+  --border: #DCDEF0;
+  --success-fg: #1F7A4D; --success-bg: #E3F4EA;
+  --warning-fg: #8A5A00; --warning-bg: #FFF1D6;
+  --danger-fg: #B3322F; --danger-bg: #FDE7E6;
+  --danger-border: #F0B4B2; /* "border merah muda" untuk tombol Tolak/Hapus */
+  --info-fg: #2F5FA8; --info-bg: #E3EEFB;
+}
+
+@theme inline {
+  --color-pw-50: var(--pw-50);
+  --color-pw-100: var(--pw-100);
+  --color-pw-200: var(--pw-200);
+  --color-pw-300: var(--pw-300);
+  --color-pw-400: var(--pw-400);
+  --color-pw-500: var(--pw-500);
+  --color-pw-600: var(--pw-600);
+  --color-pw-700: var(--pw-700);
+  --color-pw-800: var(--pw-800);
+  --color-pw-900: var(--pw-900);
+  --color-pw-950: var(--pw-950);
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-mist: var(--mist);
+  --color-line: var(--border);
+  --color-success-fg: var(--success-fg);
+  --color-success-bg: var(--success-bg);
+  --color-warning-fg: var(--warning-fg);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger-fg: var(--danger-fg);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-border: var(--danger-border);
+  --color-info-fg: var(--info-fg);
+  --color-info-bg: var(--info-bg);
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+  --shadow-soft: 0 1px 2px rgb(23 26 58 / 0.04), 0 8px 24px -12px rgb(46 51 128 / 0.18);
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--pw-50);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ring fokus keyboard: periwinkle-600, 2px, jarak 2px */
+:focus-visible {
+  outline: 2px solid var(--pw-600);
+  outline-offset: 2px;
+}
+
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.skeleton { position: relative; overflow: hidden; background: var(--mist); }
+.skeleton::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes pop-in { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+.animate-pop { animation: pop-in .18s ease-out; }
+
+.prose-ai h3 { font-family: var(--font-display); font-weight: 600; font-size: 1rem; margin: 1rem 0 .4rem; color: var(--pw-900); }
+.prose-ai p { margin: .4rem 0; line-height: 1.6; }
+.prose-ai ul, .prose-ai ol { margin: .4rem 0 .4rem 1.25rem; line-height: 1.6; }
+.prose-ai ul { list-style: disc; }
+.prose-ai ol { list-style: decimal; }
+.prose-ai strong { font-weight: 700; }
