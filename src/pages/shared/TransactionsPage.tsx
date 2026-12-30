@@ -108,8 +108,8 @@ export default function TransactionsPage({ scope }: { scope: 'all' | 'mine' }) {
         )}
       </Card>
       <Modal open={!!detail} onClose={() => setDetail(null)} title="Detail transaksi" size="sm"
-        footer={<Button variant="outline" icon={<Printer className="size-4" />} onClick={() => { try { printReceipt(detail!, session.business.business_name, data?.settings.receipt_footer) } catch (e) { toast.error(errorMessage(e)) } }}>Cetak struk</Button>}>
-        {detail && <Receipt tx={detail} businessName={session.business.business_name} footer={data?.settings.receipt_footer} />}
+        footer={<Button variant="outline" icon={<Printer className="size-4" />} onClick={() => { try { printReceipt(detail!, session.business.business_name, session.business.address, data?.settings.receipt_footer) } catch (e) { toast.error(errorMessage(e)) } }}>Cetak struk</Button>}>
+        {detail && <Receipt tx={detail} businessName={session.business.business_name} address={session.business.address} footer={data?.settings.receipt_footer} />}
       </Modal>
     </>
   )

@@ -205,10 +205,10 @@ export default function CashierPage() {
 
       <Modal open={!!receipt} onClose={() => setReceipt(null)} title="Transaksi berhasil 🎉" size="sm"
         footer={<>
-          <Button variant="outline" icon={<Printer className="size-4" />} onClick={() => { try { printReceipt(receipt!, session.business.business_name, data?.settings.receipt_footer) } catch (e) { toast.error(errorMessage(e)) } }}>Cetak struk</Button>
+          <Button variant="outline" icon={<Printer className="size-4" />} onClick={() => { try { printReceipt(receipt!, session.business.business_name, session.business.address, data?.settings.receipt_footer) } catch (e) { toast.error(errorMessage(e)) } }}>Cetak struk</Button>
           <Button variant="primary" onClick={() => setReceipt(null)}>Transaksi baru</Button>
         </>}>
-        {receipt && <Receipt tx={receipt} businessName={session.business.business_name} footer={data?.settings.receipt_footer} />}
+        {receipt && <Receipt tx={receipt} businessName={session.business.business_name} address={session.business.address} footer={data?.settings.receipt_footer} />}
       </Modal>
     </>
   )

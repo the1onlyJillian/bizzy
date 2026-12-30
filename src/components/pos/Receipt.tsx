@@ -1,11 +1,11 @@
 import type { Transaction } from '../../types'
 import { formatDateTime, formatRupiah, PAYMENT_LABEL } from '../../utils/format'
 
-export function Receipt({ tx, businessName, footer }: { tx: Transaction; businessName: string; footer?: string | null }) {
+export function Receipt({ tx, businessName, address, footer }: { tx: Transaction; businessName: string; address?: string | null; footer?: string | null }) {
   return (
     <div className="mx-auto max-w-xs rounded-2xl border border-dashed border-pw-400 bg-white p-5 font-mono text-xs text-ink">
-      <p className="text-center font-sans text-base font-bold">{businessName}</p>
-      <p className="mb-3 text-center text-slate">Struk Pembelian</p>
+      <p className={`text-center font-sans text-base font-bold ${address?.trim() ? '' : 'mb-3'}`}>{businessName}</p>
+      {address?.trim() && <p className="mb-3 whitespace-pre-line break-words text-center text-slate">{address.trim()}</p>}
       <div className="space-y-0.5 border-b border-dashed border-line pb-2">
         <Row l="No." r={tx.transaction_number} />
         <Row l="Tanggal" r={formatDateTime(tx.created_at)} />
@@ -37,14 +37,14 @@ function Row({ l, r, bold }: { l: string; r: string; bold?: boolean }) {
 }
 
 /** Cetak struk di jendela terpisah dengan ukuran kertas thermal 58/80mm. */
-export function printReceipt(tx: Transaction, businessName: string, footer?: string | null) {
+export function printReceipt(tx: Transaction, businessName: string, address?: string | null, footer?: string | null) {
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
   const row = (l: string, r: string, b = false) => `<div class="row${b ? ' b' : ''}"><span>${esc(l)}</span><span>${esc(r)}</span></div>`
   const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(tx.transaction_number)}</title>
 <style>body{font-family:ui-monospace,monospace;font-size:12px;width:280px;margin:0 auto;padding:12px;color:#171A3A}
-h1{font-size:15px;text-align:center;margin:0}.c{text-align:center;color:#5B6082}.row{display:flex;justify-content:space-between;gap:8px}
+h1{font-size:15px;text-align:center;margin:0}.c{text-align:center;color:#5B6082}.addr{white-space:pre-line;overflow-wrap:anywhere;margin:4px 0 12px}.row{display:flex;justify-content:space-between;gap:8px}
 .b{font-weight:700;font-size:13px}hr{border:0;border-top:1px dashed #A9AEF5;margin:8px 0}@page{margin:4mm}</style></head><body>
-<h1>${esc(businessName)}</h1><p class="c">Struk Pembelian</p>
+<h1>${esc(businessName)}</h1>${address?.trim() ? `<p class="c addr">${esc(address.trim())}</p>` : '<br>'}
 ${row('No.', tx.transaction_number)}${row('Tanggal', formatDateTime(tx.created_at))}${row('Kasir', tx.staff_name)}<hr>
 ${tx.items.map((i) => `<div>${esc(i.product_name_snapshot)}</div>${row(`${i.quantity} x ${formatRupiah(i.selling_price_snapshot)}`, formatRupiah(i.subtotal))}`).join('')}<hr>
 ${row('Subtotal', formatRupiah(tx.subtotal))}${tx.discount > 0 ? row('Diskon', '-' + formatRupiah(tx.discount)) : ''}${row('TOTAL', formatRupiah(tx.total_amount), true)}
